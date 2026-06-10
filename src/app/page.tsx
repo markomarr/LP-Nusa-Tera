@@ -18,11 +18,11 @@ export default function Home() {
         <section id="about">
           <About />
         </section>
-        <section id="services">
-          <Services />
-        </section>
         <section id="portfolio">
           <Portfolio />
+        </section>
+        <section id="services">
+          <Services />
         </section>
         <section id="process">
           <Process />
