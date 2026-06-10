@@ -25,9 +25,9 @@ export default function About() {
           <h2 className="mt-4 font-newsreader font-light text-4xl md:text-5xl text-heading leading-tight whitespace-pre-line">
             {t.headline[lang]}
           </h2>
-          <div className="mt-6 space-y-4 font-jakarta text-body leading-relaxed">
-            <p>{t.body1[lang]}</p>
-            <p>{t.body2[lang]}</p>
+          <div className="mt-8 space-y-6">
+            <p className="font-jakarta text-body text-base leading-[1.8] max-w-[60ch]">{t.body1[lang]}</p>
+            <p className="font-jakarta text-body text-base leading-[1.8] max-w-[60ch]">{t.body2[lang]}</p>
           </div>
         </motion.div>
 
