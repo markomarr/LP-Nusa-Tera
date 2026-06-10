@@ -93,12 +93,12 @@ export default function Navbar() {
     >
       <nav
         aria-label="Navigasi utama"
-        className="section-container flex items-center justify-between h-20"
+        className="section-container relative flex items-center h-20"
       >
         {/* Logo */}
         <a
           href="#"
-          className={`flex items-baseline gap-2 ${textColor} transition-colors duration-300`}
+          className={`flex-shrink-0 flex items-baseline gap-2 ${textColor} transition-colors duration-300`}
         >
           <span className="font-newsreader italic text-2xl">Nusa Tera</span>
           <span className="font-grotesk text-xs tracking-widest uppercase">
@@ -107,7 +107,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Nav */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
           {NAV_ITEMS.map((item) => (
             <li key={item.href}>
               <a
@@ -127,54 +127,55 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Language toggle (desktop) */}
-        <div className="hidden md:flex items-center gap-1 mr-2">
-          <button
-            type="button"
-            onClick={() => setLang("id")}
-            aria-pressed={lang === "id"}
-            className={`font-grotesk text-xs tracking-widest px-2 py-1 rounded-sm transition-all duration-200 ${
-              lang === "id"
-                ? isScrolled
-                  ? "text-primary font-bold"
-                  : "text-white font-bold"
-                : isScrolled
-                ? "text-body/50 hover:text-body"
-                : "text-white/50 hover:text-white"
-            }`}
-          >
-            ID
-          </button>
-          <span className={`text-xs ${isScrolled ? "text-body/30" : "text-white/30"}`} aria-hidden="true">/</span>
-          <button
-            type="button"
-            onClick={() => setLang("en")}
-            aria-pressed={lang === "en"}
-            className={`font-grotesk text-xs tracking-widest px-2 py-1 rounded-sm transition-all duration-200 ${
-              lang === "en"
-                ? isScrolled
-                  ? "text-primary font-bold"
-                  : "text-white font-bold"
-                : isScrolled
-                ? "text-body/50 hover:text-body"
-                : "text-white/50 hover:text-white"
-            }`}
-          >
-            EN
-          </button>
-        </div>
+        {/* Language toggle + Desktop CTA */}
+        <div className="hidden md:flex items-center gap-3 ml-auto">
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setLang("id")}
+              aria-pressed={lang === "id"}
+              className={`font-grotesk text-xs tracking-widest px-2 py-1 rounded-sm transition-all duration-200 ${
+                lang === "id"
+                  ? isScrolled
+                    ? "text-primary font-bold"
+                    : "text-white font-bold"
+                  : isScrolled
+                  ? "text-body/50 hover:text-body"
+                  : "text-white/50 hover:text-white"
+              }`}
+            >
+              ID
+            </button>
+            <span className={`text-xs ${isScrolled ? "text-body/30" : "text-white/30"}`} aria-hidden="true">/</span>
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              aria-pressed={lang === "en"}
+              className={`font-grotesk text-xs tracking-widest px-2 py-1 rounded-sm transition-all duration-200 ${
+                lang === "en"
+                  ? isScrolled
+                    ? "text-primary font-bold"
+                    : "text-white font-bold"
+                  : isScrolled
+                  ? "text-body/50 hover:text-body"
+                  : "text-white/50 hover:text-white"
+              }`}
+            >
+              EN
+            </button>
+          </div>
 
-        {/* Desktop CTA */}
-        <a
-          href="#contact"
-          className={`hidden md:inline-flex items-center justify-center px-5 py-2 rounded-sm border transition-all duration-300 font-jakarta text-sm font-medium ${
-            isScrolled
-              ? "border-primary text-primary hover:bg-primary hover:text-white"
-              : "border-white text-white hover:bg-white hover:text-heading"
-          }`}
-        >
-          {t.nav.consult[lang]}
-        </a>
+          <a
+            href="#contact"
+            className={`inline-flex items-center justify-center px-5 py-2 rounded-sm border transition-all duration-300 font-jakarta text-sm font-medium ${
+              isScrolled
+                ? "border-primary text-primary hover:bg-primary hover:text-white"
+                : "border-white text-white hover:bg-white hover:text-heading"
+            }`}
+          >
+            {t.nav.consult[lang]}
+          </a>
+        </div>
 
         {/* Hamburger */}
         <button
